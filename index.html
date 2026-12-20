@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap">
+<script>document.documentElement.classList.add('js');</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -145,6 +146,132 @@
   .alert-success { background: var(--green-pale); border: 1px solid var(--green-mid); color: var(--green); }
   .alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
   footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--faint); font-size: 0.8rem; }
+  /* ─── Organic motion: leaves, vines, growth ─────────────────────────── */
+  body { overflow-x: clip; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Intro / navigation leaf curtain */
+  #leaf-curtain { display: none; }
+  .js #leaf-curtain {
+    display: block; position: fixed; inset: 0; z-index: 300;
+    pointer-events: none; overflow: hidden;
+    background: #0f4d2a;
+    animation: lc-failsafe .01s 4s forwards;
+  }
+  #leaf-curtain.idle { background: transparent; }
+  #leaf-curtain .cl {
+    position: absolute; top: 0; left: 0; overflow: visible;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 6px 10px rgba(8,40,20,.25));
+  }
+  @keyframes lc-failsafe { to { visibility: hidden; opacity: 0; } }
+
+  /* Ambient drifting leaves */
+  .drift { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .drift .df {
+    position: absolute; top: -12vh; left: var(--x);
+    animation: df-fall var(--t) linear var(--dl) infinite;
+  }
+  .drift .df svg {
+    display: block; width: var(--s); height: calc(var(--s) * 1.6);
+    color: var(--c); opacity: var(--o);
+    animation: df-sway calc(var(--t) / 4) ease-in-out var(--dl) infinite alternate;
+  }
+  @keyframes df-fall { to { transform: translateY(125vh); } }
+  @keyframes df-sway {
+    from { transform: translateX(-34px) rotate(-35deg); }
+    to   { transform: translateX(34px)  rotate(40deg); }
+  }
+
+  /* Hero fronds + sprout */
+  .hero { position: relative; }
+  .frond {
+    position: absolute; z-index: -1; pointer-events: none;
+    width: 230px; height: 260px; color: var(--green-mid); opacity: .55;
+    transform-origin: 50% 100%;
+    animation: sway 7s ease-in-out infinite alternate;
+  }
+  .frond.left  { left: -150px; bottom: -40px; transform: rotate(-24deg); }
+  .frond.right { right: -150px; top: 10px; transform: rotate(160deg); animation-duration: 9s; animation-direction: alternate-reverse; }
+  @keyframes sway { from { rotate: -3deg; } to { rotate: 4deg; } }
+  .sprout { display: block; width: 64px; height: 64px; margin: 0 auto .5rem; overflow: visible; }
+  .sprout .stem { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+  .sprout .sl { color: var(--green-light); transform-box: fill-box; transform-origin: 50% 100%; }
+  .js .sprout .stem { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js .sprout .sl { transform: scale(0) rotate(-30deg); }
+  .js .hero.in-hero .sprout .stem { stroke-dashoffset: 0; transition: stroke-dashoffset .9s cubic-bezier(.4,0,.2,1) .15s; }
+  .js .hero.in-hero .sprout .sl { transform: none; transition: transform .8s cubic-bezier(.34,1.56,.64,1); }
+  .js .hero.in-hero .sprout .sl { transition-delay: .75s; }
+  .js .hero.in-hero .sprout .sl.r { transition-delay: .9s; }
+
+  /* Hero title letters sprouting up */
+  .domain-name .ch { display: inline-block; color: inherit; font-style: inherit; }
+  .js .domain-name .ch {
+    opacity: 0; transform: translateY(.55em) rotate(7deg) scale(.9);
+    filter: blur(6px); transform-origin: 50% 100%;
+  }
+  .js .hero.in-hero .domain-name .ch {
+    opacity: 1; transform: none; filter: none;
+    transition: opacity .6s ease, filter .7s ease, transform .9s cubic-bezier(.34,1.4,.64,1);
+    transition-delay: calc(.25s + var(--i) * 45ms);
+  }
+
+  /* Scroll-grown elements */
+  .js .grow {
+    opacity: 0; transform: translateY(30px) scale(.97); filter: blur(5px);
+    transform-origin: 50% 100%;
+  }
+  .js .grow.in {
+    opacity: 1; transform: none; filter: none;
+    transition: opacity .8s ease, filter .9s ease, transform 1s cubic-bezier(.22,1.2,.36,1);
+    transition-delay: var(--d, 0s);
+  }
+
+  /* Vine dividers */
+  .vine { max-width: 900px; margin: 0 auto; height: 64px; padding: 0 1.5rem; }
+  .vine svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .vine .stalk { fill: none; stroke: var(--green-mid); stroke-width: 2; stroke-linecap: round; }
+  .vine .vl { color: var(--green-light); transform-box: fill-box; transform-origin: 50% 100%; }
+  .vine .vl.alt { color: var(--green); }
+  .vine .bud { fill: var(--green-mid); transform-box: fill-box; transform-origin: center; }
+  .js .vine .stalk { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js .vine .vl, .js .vine .bud { transform: scale(0); }
+  .js .vine.in .stalk { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s cubic-bezier(.45,0,.2,1); }
+  .js .vine.in .vl, .js .vine.in .bud {
+    transform: none;
+    transition: transform .7s cubic-bezier(.34,1.56,.64,1) var(--d, 0s);
+  }
+
+  /* Cards: lift + a leaf unfurls in the corner */
+  .feature-card { position: relative; overflow: hidden; transition: transform .45s cubic-bezier(.22,1.2,.36,1), box-shadow .45s ease, border-color .3s ease; }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -14px rgba(26,107,60,.35); border-color: var(--green-mid); }
+  .feature-card .corner-leaf {
+    position: absolute; right: 14px; top: -22px; width: 40px; height: 64px;
+    color: var(--green-mid); pointer-events: none;
+    transform-origin: 100% 0; transform: rotate(-70deg) scale(.2); opacity: 0;
+    transition: transform .6s cubic-bezier(.34,1.56,.64,1), opacity .3s ease;
+  }
+  .feature-card:hover .corner-leaf { transform: rotate(-35deg) scale(1); opacity: 1; }
+  .feature-icon { display: inline-block; transform-origin: 50% 90%; }
+  .feature-card:hover .feature-icon { animation: wiggle .9s ease-in-out; }
+  @keyframes wiggle {
+    0%,100% { transform: rotate(0); } 25% { transform: rotate(-10deg); }
+    55% { transform: rotate(7deg); } 80% { transform: rotate(-3deg); }
+  }
+  .btn-primary, .btn-secondary { transition: background .25s ease, transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgba(26,107,60,.6); }
+  .btn-secondary:hover { transform: translateY(-2px); }
+
+  @media (min-width: 700px) { .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) { .frond { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .js #leaf-curtain, .drift, .frond { display: none; }
+    .js .grow, .js .domain-name .ch, .js .sprout .sl, .js .vine .vl, .js .vine .bud {
+      opacity: 1 !important; transform: none !important; filter: none !important;
+    }
+    .js .sprout .stem, .js .vine .stalk { stroke-dashoffset: 0 !important; }
+    .feature-card:hover .feature-icon { animation: none; }
+  }
   @media (max-width: 600px) {
     nav { padding: 1rem; }
     .hero { padding: 3rem 1rem 2rem; }
@@ -154,16 +281,49 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 100 160">
+      <path d="M50 4C90 36 97 96 50 156C3 96 10 36 50 4Z" fill="currentColor"/>
+      <path d="M50 22V148M50 62L71 45M50 84L29 66M50 106L73 89M50 126L31 111" stroke="rgba(255,255,255,.3)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="leaf2" viewBox="0 0 100 160">
+      <path d="M58 3C84 40 86 104 46 157C18 112 22 50 58 3Z" fill="currentColor"/>
+      <path d="M56 18C55 70 52 110 47 150M54 58L70 46M53 82L36 70M51 106L67 94" stroke="rgba(255,255,255,.28)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="leaf3" viewBox="0 0 100 160">
+      <path d="M50 2C72 30 78 70 66 104C60 124 54 140 50 158C46 140 40 124 34 104C22 70 28 30 50 2Z" fill="currentColor"/>
+      <path d="M50 16V150" stroke="rgba(255,255,255,.3)" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="leaf-curtain" aria-hidden="true"></div>
+<div class="drift" aria-hidden="true"></div>
 
 <nav>
   <div class="logo">grow-shop.com</div>
   <div class="lang-switch">
-    <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
-    <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
+    <button class="lang-btn active" onclick="setLang('en', true)" id="btn-en">EN</button>
+    <button class="lang-btn" onclick="setLang('es', true)" id="btn-es">ES</button>
   </div>
 </nav>
 
 <section class="hero">
+  <svg class="frond left" viewBox="0 0 230 260" aria-hidden="true">
+    <use href="#leaf" x="70" y="40" width="90" height="144" transform="rotate(-28 115 250)"/>
+    <use href="#leaf2" x="80" y="20" width="80" height="130" transform="rotate(8 115 250)"/>
+    <use href="#leaf3" x="78" y="60" width="70" height="112" transform="rotate(38 115 250)"/>
+  </svg>
+  <svg class="frond right" viewBox="0 0 230 260" aria-hidden="true">
+    <use href="#leaf2" x="70" y="40" width="90" height="144" transform="rotate(-30 115 250)"/>
+    <use href="#leaf" x="80" y="24" width="76" height="122" transform="rotate(12 115 250)"/>
+  </svg>
+  <svg class="sprout" viewBox="0 0 64 64" aria-hidden="true">
+    <path class="stem" pathLength="1" d="M32 62C32 50 31 40 33 26"/>
+    <g transform="translate(32.6 31) rotate(-58)"><g class="sl"><use href="#leaf" x="-9" y="-28" width="18" height="29"/></g></g>
+    <g transform="translate(33 27) rotate(52)"><g class="sl r"><use href="#leaf2" x="-9" y="-28" width="18" height="29"/></g></g>
+  </svg>
   <div class="badge" data-en="Premium Domain For Sale" data-es="Dominio Premium en Venta">Premium Domain For Sale</div>
   <h1 class="domain-name"><span>grow</span>-shop.com</h1>
   <p class="hero-sub"
@@ -333,7 +493,13 @@
 
   let currentLang = 'en';
 
-  function setLang(lang) {
+  function setLang(lang, animate) {
+    if (animate && lang !== currentLang && window.animateLangSwap) {
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+      window.animateLangSwap(() => setLang(lang));
+      return;
+    }
     currentLang = lang;
     document.querySelectorAll('[data-en]').forEach(el => {
       el.textContent = el.getAttribute('data-' + lang);
@@ -350,6 +516,269 @@
     let l = null;
     try { l = new URLSearchParams(location.search).get('lang'); } catch (e) { /* ignore */ }
     if (l === 'es') setLang('es');
+  })();
+
+  // ─── Organic motion: leaf curtain, growth reveals, vines ──────────────
+  (function () {
+    const NS = 'http://www.w3.org/2000/svg';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const curtain = document.getElementById('leaf-curtain');
+    const hero = document.querySelector('.hero');
+    const GREENS = ['#0f4d2a', '#1a6b3c', '#2d8a55', '#3fa66b', '#6fbf8a', '#a8d8b5'];
+    const SYMS = ['#leaf', '#leaf2', '#leaf3'];
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+    function leafSvg(sym, cls) {
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 100 160');
+      if (cls) svg.setAttribute('class', cls);
+      const use = document.createElementNS(NS, 'use');
+      use.setAttribute('href', sym);
+      svg.appendChild(use);
+      return svg;
+    }
+
+    // Split the hero title into letters that sprout one by one.
+    const title = document.querySelector('.domain-name');
+    if (title) {
+      title.setAttribute('aria-label', title.textContent.trim());
+      let i = 0;
+      (function split(node) {
+        [...node.childNodes].forEach(n => {
+          if (n.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            [...n.textContent].forEach(c => {
+              const s = document.createElement('span');
+              s.className = 'ch'; s.textContent = c; s.setAttribute('aria-hidden', 'true');
+              s.style.setProperty('--i', i++);
+              frag.appendChild(s);
+            });
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1) split(n);
+        });
+      })(title);
+    }
+
+    // Hero pieces + scroll-grown content.
+    const heroParts = ['.badge', '.hero-sub', '.cta-group'];
+    heroParts.forEach((sel, k) => {
+      const el = hero && hero.querySelector(sel);
+      if (el) { el.classList.add('grow', 'hero-grow'); el.style.setProperty('--d', (k === 0 ? .1 : .55 + k * .15) + 's'); }
+    });
+    const groups = [
+      ['.stat-item', .09], ['.section-title', 0], ['.section-sub', .1],
+      ['.feature-card', .12], ['.form-section', .15], ['footer', 0]
+    ];
+    groups.forEach(([sel, step]) => {
+      document.querySelectorAll(sel).forEach((el, k) => {
+        el.classList.add('grow');
+        const local = sel === '.stat-item' || sel === '.feature-card' ? k : 0;
+        el.style.setProperty('--d', (local * step + (sel === '.section-sub' ? step : 0)) + 's');
+      });
+    });
+
+    // Corner leaves on feature cards.
+    document.querySelectorAll('.feature-card').forEach(card => {
+      card.appendChild(leafSvg('#leaf', 'corner-leaf'));
+    });
+
+    // Replace flat dividers with vines that grow as they enter view.
+    document.querySelectorAll('.divider').forEach(div => {
+      const wrap = document.createElement('div');
+      wrap.className = 'vine'; wrap.setAttribute('aria-hidden', 'true');
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 900 64');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('class', 'stalk');
+      path.setAttribute('d', 'M0 34C75 10 150 58 225 34S375 10 450 34S600 58 675 34S825 10 900 34');
+      svg.appendChild(path);
+      wrap.appendChild(svg);
+      div.replaceWith(wrap);
+      const len = path.getTotalLength();
+      path.setAttribute('pathLength', '1');
+      const n = 11;
+      for (let k = 1; k <= n; k++) {
+        const t = k / (n + 1);
+        const p = path.getPointAtLength(len * t);
+        const q = path.getPointAtLength(Math.min(len, len * t + 1));
+        const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+        const up = k % 2 === 0;
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(ang + (up ? -55 : 125)).toFixed(1)})`);
+        const inner = document.createElementNS(NS, 'g');
+        inner.setAttribute('class', 'vl' + (k % 3 === 0 ? ' alt' : ''));
+        inner.style.setProperty('--d', (0.15 + t * 1.3).toFixed(2) + 's');
+        const use = document.createElementNS(NS, 'use');
+        use.setAttribute('href', k % 3 === 0 ? '#leaf2' : '#leaf');
+        const s = rand(13, 19);
+        use.setAttribute('width', s.toFixed(1)); use.setAttribute('height', (s * 1.6).toFixed(1));
+        use.setAttribute('x', (-s / 2).toFixed(1)); use.setAttribute('y', (-s * 1.56).toFixed(1));
+        inner.appendChild(use); g.appendChild(inner); svg.appendChild(g);
+      }
+      const mid = path.getPointAtLength(len / 2);
+      const bud = document.createElementNS(NS, 'circle');
+      bud.setAttribute('class', 'bud'); bud.setAttribute('r', '4.5');
+      bud.setAttribute('cx', mid.x.toFixed(1)); bud.setAttribute('cy', mid.y.toFixed(1));
+      bud.style.setProperty('--d', '1s');
+      svg.appendChild(bud);
+    });
+
+    // Count-up for numeric stats.
+    function countUp(el) {
+      const m = el.textContent.trim().match(/^(\d+)(.*)$/);
+      if (!m || reduce) return;
+      const end = +m[1], tail = m[2], t0 = performance.now(), dur = 1200;
+      (function tick(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + (p === 1 ? tail : '');
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    }
+
+    // Reveal on scroll.
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        if (e.target.classList.contains('stat-item')) countUp(e.target.querySelector('.stat-value'));
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }) : null;
+
+    function startPage() {
+      if (hero) hero.classList.add('in-hero');
+      document.querySelectorAll('.hero-grow').forEach(el => el.classList.add('in'));
+      document.querySelectorAll('.grow:not(.hero-grow), .vine').forEach(el => {
+        io ? io.observe(el) : el.classList.add('in');
+      });
+    }
+
+    // Ambient drifting leaves.
+    if (!reduce) {
+      const drift = document.querySelector('.drift');
+      const count = window.innerWidth < 600 ? 6 : 11;
+      for (let k = 0; k < count; k++) {
+        const wrap = document.createElement('div');
+        wrap.className = 'df';
+        const t = rand(18, 32);
+        wrap.style.cssText = `--x:${rand(0, 98).toFixed(1)}%;--t:${t.toFixed(1)}s;--dl:${(-rand(0, t)).toFixed(1)}s;` +
+          `--s:${rand(14, 30).toFixed(0)}px;--c:${pick(GREENS.slice(2))};--o:${rand(.12, .28).toFixed(2)}`;
+        wrap.appendChild(leafSvg(pick(SYMS)));
+        drift.appendChild(wrap);
+      }
+    }
+
+    // Leaf curtain: a gust of leaves that covers / uncovers the page.
+    function gridLeaves() {
+      curtain.innerHTML = '';
+      const w = window.innerWidth, h = window.innerHeight;
+      const cell = w < 600 ? 70 : 95;
+      const leaves = [];
+      for (let y = -cell / 2; y < h + cell; y += cell * .8) {
+        for (let x = -cell / 2; x < w + cell; x += cell * .75) {
+          const s = rand(cell * 1.1, cell * 1.8);
+          const el = leafSvg(pick(SYMS), 'cl');
+          el.style.width = s + 'px'; el.style.height = s * 1.6 + 'px';
+          el.style.color = pick(GREENS);
+          const gx = x + rand(-cell * .3, cell * .3) - s / 2;
+          const gy = y + rand(-cell * .3, cell * .3) - s * .8;
+          const r = rand(-180, 180);
+          curtain.appendChild(el);
+          leaves.push({ el, gx, gy, r, xr: (x + cell / 2) / (w + cell) });
+        }
+      }
+      return { leaves, w, h };
+    }
+
+    function blowAway({ leaves, w, h }, baseDelay) {
+      const ease = 'cubic-bezier(.55,.05,.35,1)';
+      const anims = leaves.map(L => {
+        const delay = baseDelay + L.xr * 420 + rand(0, 160);
+        const dx = rand(w * .35, w * .9), dy = -rand(h * .1, h * .6);
+        return L.el.animate([
+          { transform: `translate(${L.gx}px,${L.gy}px) rotate(${L.r}deg) scale(1)`, opacity: 1 },
+          { transform: `translate(${L.gx + dx * .45}px,${L.gy + dy * .3 + 40}px) rotate(${L.r + rand(60, 160)}deg) scale(.85)`, opacity: 1, offset: .5 },
+          { transform: `translate(${L.gx + dx}px,${L.gy + dy}px) rotate(${L.r + rand(200, 380)}deg) scale(.35)`, opacity: 0 }
+        ], { duration: rand(900, 1300), delay, easing: ease, fill: 'both' });
+      });
+      curtain.animate([{ backgroundColor: '#0f4d2a' }, { backgroundColor: 'rgba(15,77,42,0)' }],
+        { duration: 650, delay: baseDelay + 120, easing: 'ease-out', fill: 'both' });
+      return Promise.all(anims.map(a => a.finished));
+    }
+
+    function blowIn({ leaves, w, h }) {
+      const anims = leaves.map(L => {
+        const delay = L.xr * 260 + rand(0, 90);
+        return L.el.animate([
+          { transform: `translate(${L.gx - w * rand(.5, .9)}px,${L.gy + rand(80, 260)}px) rotate(${L.r - rand(120, 260)}deg) scale(.4)`, opacity: 0 },
+          { transform: `translate(${L.gx}px,${L.gy}px) rotate(${L.r}deg) scale(1)`, opacity: 1 }
+        ], { duration: rand(420, 560), delay, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
+      });
+      curtain.animate([{ backgroundColor: 'rgba(15,77,42,0)' }, { backgroundColor: '#0f4d2a' }],
+        { duration: 300, delay: 380, easing: 'ease-in', fill: 'both' });
+      return Promise.all(anims.map(a => a.finished));
+    }
+
+    function settle() {
+      curtain.getAnimations().forEach(a => a.cancel());
+      curtain.innerHTML = '';
+      curtain.classList.add('idle');
+      curtain.style.visibility = 'hidden';
+    }
+
+    if (reduce || !curtain || !curtain.animate) {
+      if (curtain) settle();
+      startPage();
+    } else {
+      curtain.style.animation = 'none';
+      const g = gridLeaves();
+      setTimeout(startPage, 520);
+      blowAway(g, 180).then(settle, settle);
+    }
+
+    // In-page links travel through a gust of leaves.
+    let busy = false;
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        const target = id.length > 1 && document.querySelector(id);
+        if (!target || reduce || !curtain || !curtain.animate) return;
+        e.preventDefault();
+        if (busy) return;
+        busy = true;
+        curtain.classList.remove('idle');
+        curtain.style.visibility = 'visible';
+        curtain.style.background = 'transparent';
+        const g = gridLeaves();
+        blowIn(g).then(() => {
+          curtain.getAnimations().forEach(x => x.cancel());
+          curtain.style.background = '';
+          const navH = document.querySelector('nav').offsetHeight;
+          const top = target.getBoundingClientRect().top + window.scrollY - navH;
+          window.scrollTo({ top, behavior: 'instant' });
+          history.replaceState(null, '', id);
+          return blowAway(g, 60);
+        }).then(settle, settle).finally(() => { busy = false; });
+      });
+    });
+
+    // Soft leaf-flutter when switching language.
+    window.animateLangSwap = function (apply) {
+      if (reduce || !document.body.animate) { apply(); return; }
+      const els = [...document.querySelectorAll('[data-en]')].filter(el => el.offsetParent !== null && !el.closest('.grow:not(.in)'));
+      const out = els.map(el => el.animate(
+        [{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(4px)', transform: 'translateY(-5px)' }],
+        { duration: 170, easing: 'ease-in', fill: 'forwards' }));
+      Promise.all(out.map(x => x.finished)).then(() => {
+        apply();
+        out.forEach(x => x.cancel());
+        els.forEach(el => el.animate(
+          [{ opacity: 0, filter: 'blur(4px)', transform: 'translateY(6px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }],
+          { duration: 320, easing: 'cubic-bezier(.22,1.2,.36,1)' }));
+      });
+    };
   })();
 
   // --- Validación en tiempo real y envío ---
