@@ -272,6 +272,86 @@
     .js .sprout .stem, .js .vine .stalk { stroke-dashoffset: 0 !important; }
     .feature-card:hover .feature-icon { animation: none; }
   }
+  /* ─── Per-section scroll effects ───────────────────────────────────── */
+  .fx-layer { position: fixed; inset: 0; z-index: 150; pointer-events: none; overflow: hidden; }
+  .fx-layer svg { position: absolute; left: 0; top: 0; overflow: visible; will-change: transform, opacity; }
+
+  /* Stats: a leaf sweeps across each tile and uncovers it */
+  .stat-item { position: relative; overflow: hidden; }
+  .wipe-leaf { position: absolute; left: 0; top: 50%; width: 54px; height: 86px; margin-top: -43px; opacity: 0; pointer-events: none; z-index: 2; }
+  .js [data-fx="wipe"] > :not(.wipe-leaf) { clip-path: inset(0 100% 0 0); }
+  .js [data-fx="wipe"].in > :not(.wipe-leaf) { clip-path: inset(0 0 0 0); transition: clip-path .85s cubic-bezier(.65,0,.35,1) calc(var(--d) + .12s); }
+
+  /* Section titles: vine underline that draws itself */
+  .title-vine { display: block; width: 180px; height: 26px; margin: .35rem auto 0; overflow: visible; }
+  .title-vine path { fill: none; stroke: var(--green-mid); stroke-width: 2; stroke-linecap: round; }
+  .title-vine .tl { color: var(--green-light); transform-box: fill-box; transform-origin: 50% 100%; }
+  .js .title-vine path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js .title-vine .tl { transform: scale(0); }
+  .js .in .title-vine path, .js .title-vine.in path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.45,0,.2,1) .35s; }
+  .js .in .title-vine .tl, .js .title-vine.in .tl { transform: none; transition: transform .7s cubic-bezier(.34,1.56,.64,1) var(--d); }
+
+  /* "Why": title unfurls like a leaf opening */
+  .js [data-fx="unfurl"] { opacity: 0; transform: perspective(700px) rotateX(80deg) translateY(20px); transform-origin: 50% 100%; filter: blur(4px); }
+  .js [data-fx="unfurl"].in { opacity: 1; transform: none; filter: none; transition: opacity .7s ease, filter .8s ease, transform 1.2s cubic-bezier(.2,1.1,.3,1); }
+
+  /* "Why": cards sprout out of their corner */
+  .js [data-fx="sprout"] { clip-path: circle(0% at 0% 100%); }
+  .js [data-fx="sprout"].in { clip-path: circle(150% at 0% 100%); transition: clip-path 1.15s cubic-bezier(.6,0,.2,1) var(--d), transform .45s cubic-bezier(.22,1.2,.36,1), box-shadow .45s ease, border-color .3s ease; }
+  .js [data-fx="sprout"].done { clip-path: none; }
+  .js [data-fx="sprout"] .feature-icon, .js [data-fx="sprout"] .feature-title, .js [data-fx="sprout"] .feature-desc { opacity: 0; transform: translateY(12px); }
+  .js [data-fx="sprout"].in .feature-icon, .js [data-fx="sprout"].in .feature-title, .js [data-fx="sprout"].in .feature-desc { opacity: 1; transform: none; transition: opacity .6s ease, transform .8s cubic-bezier(.22,1.2,.36,1); }
+  .js [data-fx="sprout"].in .feature-icon { transition-delay: calc(var(--d) + .35s); }
+  .js [data-fx="sprout"].in .feature-title { transition-delay: calc(var(--d) + .45s); }
+  .js [data-fx="sprout"].in .feature-desc { transition-delay: calc(var(--d) + .55s); }
+
+  /* "Offer": title letters drift down like falling leaves */
+  .js [data-fx="fall"] .ch { display: inline-block; white-space: pre; opacity: 0; transform: translate(var(--fx), -70px) rotate(var(--fr)); }
+  .js [data-fx="fall"].in .ch { animation: leaf-settle 1.3s cubic-bezier(.3,.7,.3,1) calc(var(--i) * 55ms) forwards; }
+  @keyframes leaf-settle {
+    0%   { opacity: 0; transform: translate(var(--fx), -70px) rotate(var(--fr)); }
+    35%  { opacity: 1; transform: translate(calc(var(--fx) * -.6), -28px) rotate(calc(var(--fr) * -.7)); }
+    65%  { transform: translate(calc(var(--fx) * .25), -6px) rotate(calc(var(--fr) * .3)); }
+    100% { opacity: 1; transform: none; }
+  }
+
+  /* "Offer": the form blooms inside a wreath of leaves */
+  .js .form-wrap { position: relative; max-width: 540px; margin: 0 auto 4rem; }
+  .js .form-wrap .form-section { position: relative; z-index: 1; margin: 0; }
+  .wreath { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .wreath .wl { position: absolute; left: 0; top: 0; overflow: visible; }
+  .wreath .wl > svg { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; transform: scale(0); }
+  .wreath.in .wl > svg { animation: wl-grow .9s cubic-bezier(.34,1.56,.64,1) var(--d) forwards, wl-sway 5s ease-in-out calc(var(--d) + .9s) infinite alternate; }
+  .wreath.settled .wl > svg { transform: none; animation: wl-sway 5s ease-in-out infinite alternate; }
+  @keyframes wl-grow { from { transform: scale(0) rotate(-20deg); } to { transform: scale(1) rotate(0); } }
+  @keyframes wl-sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+  .js [data-fx="bloom"] { opacity: 0; transform: scale(.93) translateY(24px); filter: blur(6px); }
+  .js [data-fx="bloom"].in { opacity: 1; transform: none; filter: none; transition: opacity .8s ease .25s, filter .9s ease .25s, transform 1.1s cubic-bezier(.22,1.2,.36,1) .25s; }
+
+  /* Footer: a fringe of grass grows along the border */
+  footer { position: relative; }
+  .grass { position: absolute; left: 0; right: 0; top: 0; height: 0; pointer-events: none; overflow: visible; }
+  .grass svg { position: absolute; bottom: 0; transform-origin: 50% 100%; transform: scaleY(0); overflow: visible; }
+  .grass.in svg { animation: blade-up .9s cubic-bezier(.34,1.4,.64,1) var(--d) forwards, blade-sway 4s ease-in-out calc(var(--d) + .9s) infinite alternate; }
+  @keyframes blade-up { to { transform: scaleY(1) rotate(var(--r)); } }
+  @keyframes blade-sway { from { transform: scaleY(1) rotate(calc(var(--r) - 4deg)); } to { transform: scaleY(1) rotate(calc(var(--r) + 5deg)); } }
+
+  /* Scroll-linked branches that reach in from the edges */
+  .section { position: relative; }
+  .branch { position: absolute; top: 8%; width: 220px; height: 340px; pointer-events: none; color: var(--green-mid); opacity: 0; will-change: transform, opacity; }
+  .branch.left { right: 100%; margin-right: 10px; transform-origin: 0% 50%; }
+  .branch.right { left: 100%; margin-left: 10px; transform-origin: 100% 50%; }
+  .branch .bl { transform-box: fill-box; transform-origin: 50% 100%; }
+  @media (max-width: 1240px) { .branch { display: none; } }
+  @media (max-width: 600px) { .js .form-wrap { margin: 0 1rem 3rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    .branch, .wipe-leaf { display: none; }
+    .js [data-fx], .js [data-fx] .feature-icon, .js [data-fx] .feature-title, .js [data-fx] .feature-desc,
+    .js [data-fx="fall"] .ch, .js [data-fx="wipe"] > :not(.wipe-leaf), .js .title-vine .tl, .wreath .wl > svg, .grass svg {
+      opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; animation: none !important;
+    }
+    .js .title-vine path { stroke-dashoffset: 0 !important; }
+  }
   @media (max-width: 600px) {
     nav { padding: 1rem; }
     .hero { padding: 3rem 1rem 2rem; }
@@ -503,6 +583,7 @@
     currentLang = lang;
     document.querySelectorAll('[data-en]').forEach(el => {
       el.textContent = el.getAttribute('data-' + lang);
+      el.removeAttribute('aria-label');
     });
     document.querySelectorAll('[data-placeholder-en]').forEach(el => {
       el.placeholder = el.getAttribute('data-placeholder-' + lang);
@@ -566,17 +647,228 @@
       const el = hero && hero.querySelector(sel);
       if (el) { el.classList.add('grow', 'hero-grow'); el.style.setProperty('--d', (k === 0 ? .1 : .55 + k * .15) + 's'); }
     });
-    const groups = [
-      ['.stat-item', .09], ['.section-title', 0], ['.section-sub', .1],
-      ['.feature-card', .12], ['.form-section', .15], ['footer', 0]
-    ];
-    groups.forEach(([sel, step]) => {
-      document.querySelectorAll(sel).forEach((el, k) => {
-        el.classList.add('grow');
-        const local = sel === '.stat-item' || sel === '.feature-card' ? k : 0;
-        el.style.setProperty('--d', (local * step + (sel === '.section-sub' ? step : 0)) + 's');
-      });
+    // ─── Per-section scroll effects ─────────────────────────────────────
+    const fxLayer = document.createElement('div');
+    fxLayer.className = 'fx-layer'; fxLayer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(fxLayer);
+
+    // Small burst of leaves from a viewport point.
+    function leafBurst(x, y, n, dirDeg) {
+      if (reduce || !fxLayer.animate) return;
+      for (let k = 0; k < n; k++) {
+        const s = rand(12, 22);
+        const el = leafSvg(pick(SYMS));
+        el.style.width = s + 'px'; el.style.height = s * 1.6 + 'px';
+        el.style.color = pick(GREENS.slice(1));
+        fxLayer.appendChild(el);
+        const a = (dirDeg + rand(-55, 55)) * Math.PI / 180, dist = rand(60, 150);
+        const tx = Math.cos(a) * dist, ty = Math.sin(a) * dist;
+        const r0 = rand(0, 360), r1 = r0 + rand(-220, 220);
+        el.animate([
+          { transform: `translate(${x - s / 2}px,${y - s * .8}px) rotate(${r0}deg) scale(.3)`, opacity: 0 },
+          { transform: `translate(${x + tx * .6 - s / 2}px,${y + ty * .6 - s * .8}px) rotate(${(r0 + r1) / 2}deg) scale(1)`, opacity: .95, offset: .35 },
+          { transform: `translate(${x + tx - s / 2}px,${y + ty + 50 - s * .8}px) rotate(${r1}deg) scale(.8)`, opacity: 0 }
+        ], { duration: rand(1100, 1600), delay: rand(0, 120), easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'both' })
+          .finished.then(() => el.remove(), () => el.remove());
+      }
+    }
+
+    // Section-title vine underline.
+    function titleVine() {
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'title-vine'); svg.setAttribute('viewBox', '0 0 180 26'); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = '<path pathLength="1" d="M4 16C40 4 70 24 90 14S140 6 176 14"/>' +
+        [[52, 13, -60, .9], [90, 14, 55, 1.05], [128, 10, -55, 1.2], [176, 14, 70, 1.35]].map(([x, y, r, d]) =>
+          `<g transform="translate(${x} ${y}) rotate(${r})"><g class="tl" style="--d:${d}s"><use href="${r > 0 ? '#leaf2' : '#leaf'}" x="-5" y="-15" width="10" height="16"/></g></g>`).join('');
+      return svg;
+    }
+    document.querySelectorAll('.section-title').forEach(t => t.after(titleVine()));
+    document.querySelectorAll('.section-sub').forEach(el => { el.classList.add('grow'); el.style.setProperty('--d', '.2s'); });
+
+    // Stats: leaf wipe.
+    document.querySelectorAll('.stat-item').forEach((el, k) => {
+      el.dataset.fx = 'wipe'; el.style.setProperty('--d', (k * .14) + 's');
+      el.appendChild(leafSvg(pick(SYMS), 'wipe-leaf'));
     });
+
+    // Why: unfurl title, sprouting cards.
+    const whyTitle = document.querySelector('#why .section-title');
+    if (whyTitle) whyTitle.dataset.fx = 'unfurl';
+    document.querySelectorAll('.feature-card').forEach((el, k) => {
+      el.dataset.fx = 'sprout'; el.style.setProperty('--d', (k * .16) + 's');
+      el.addEventListener('transitionend', e => { if (e.propertyName === 'clip-path') el.classList.add('done'); });
+    });
+
+    // Offer: falling-leaf letters, form bloom with wreath.
+    const offerTitle = document.querySelector('#contact .section-title');
+    function splitFall(el) {
+      const txt = el.textContent; el.textContent = '';
+      el.setAttribute('aria-label', txt);
+      [...txt].forEach((c, i) => {
+        const s = document.createElement('span');
+        s.className = 'ch'; s.textContent = c; s.setAttribute('aria-hidden', 'true');
+        s.style.setProperty('--i', i);
+        s.style.setProperty('--fx', rand(-30, 30).toFixed(0) + 'px');
+        s.style.setProperty('--fr', rand(-40, 40).toFixed(0) + 'deg');
+        el.appendChild(s);
+      });
+    }
+    if (offerTitle) { offerTitle.dataset.fx = 'fall'; splitFall(offerTitle); }
+
+    const form = document.querySelector('.form-section');
+    let wreath = null;
+    if (form) {
+      const wrap = document.createElement('div');
+      wrap.className = 'form-wrap';
+      form.before(wrap); wrap.appendChild(form);
+      form.dataset.fx = 'bloom';
+      wreath = document.createElement('div');
+      wreath.className = 'wreath'; wreath.setAttribute('aria-hidden', 'true');
+      wrap.prepend(wreath);
+    }
+    function buildWreath() {
+      if (!wreath) return;
+      wreath.innerHTML = '';
+      const w = wreath.offsetWidth, h = wreath.offsetHeight;
+      const P = 2 * (w + h), n = Math.round(P / (window.innerWidth < 600 ? 120 : 95));
+      for (let k = 0; k < n; k++) {
+        // walk the perimeter clockwise from the bottom centre
+        let d = ((k + .5) / n * P + w / 2 + w + h) % P, x, y, nx, ny;
+        if (d < w) { x = d; y = 0; nx = 0; ny = -1; }
+        else if ((d -= w) < h) { x = w; y = d; nx = 1; ny = 0; }
+        else if ((d -= h) < w) { x = w - d; y = h; nx = 0; ny = 1; }
+        else { d -= w; x = 0; y = h - d; nx = -1; ny = 0; }
+        const inset = 10;
+        x -= nx * inset; y -= ny * inset;
+        // lean leaves near corners diagonally
+        const cx = x < w * .15 ? -1 : x > w * .85 ? 1 : 0, cy = y < h * .08 ? -1 : y > h * .92 ? 1 : 0;
+        if (ny === -1 && cx === 0) continue; // keep the top edge clear of the heading
+        const vx = nx || cx * .8, vy = ny || cy * .8;
+        const deg = Math.atan2(vy, vx) * 180 / Math.PI + 90 + rand(-22, 22);
+        const s = rand(20, 32);
+        const holder = document.createElement('div');
+        holder.className = 'wl';
+        holder.style.cssText = `width:${s}px;height:${s * 1.6}px;transform:translate(${(x - s / 2).toFixed(1)}px,${(y - s * 1.6).toFixed(1)}px) rotate(${deg.toFixed(1)}deg);transform-origin:50% 100%;color:${pick(GREENS.slice(2, 6))};opacity:.7`;
+        const leaf = leafSvg(pick(SYMS));
+        const step = Math.min(k, n - k);
+        leaf.style.setProperty('--d', (.15 + step * .07).toFixed(2) + 's');
+        holder.appendChild(leaf);
+        wreath.appendChild(holder);
+      }
+    }
+
+    // Footer grass.
+    const footer = document.querySelector('footer');
+    let grass = null;
+    if (footer) {
+      grass = document.createElement('div');
+      grass.className = 'grass'; grass.setAttribute('aria-hidden', 'true');
+      footer.prepend(grass);
+      footer.dataset.fx = 'grass';
+    }
+    function buildGrass() {
+      if (!grass) return;
+      grass.innerHTML = '';
+      const w = grass.offsetWidth, mid = w / 2;
+      for (let x = rand(5, 30); x < w; x += rand(34, 70)) {
+        const fade = 1 - Math.abs(x - mid) / w * .8;
+        const blades = 2 + Math.floor(Math.random() * 3);
+        const dl = (Math.abs(x - mid) / mid * .8 + rand(0, .15));
+        for (let k = 0; k < blades; k++) {
+          const s = rand(5, 9) * fade, hgt = rand(16, 34) * fade;
+          const el = leafSvg(Math.random() < .7 ? '#leaf3' : '#leaf2');
+          el.setAttribute('preserveAspectRatio', 'none');
+          el.style.cssText = `left:${(x + (k - blades / 2) * 3).toFixed(0)}px;width:${s.toFixed(1)}px;height:${hgt.toFixed(1)}px;` +
+            `color:${pick(GREENS.slice(1, 5))};opacity:.75;--r:${((k - (blades - 1) / 2) * 16 + rand(-6, 6)).toFixed(0)}deg;--d:${(dl + k * .06).toFixed(2)}s`;
+          grass.appendChild(el);
+        }
+      }
+    }
+
+    const fxHandlers = {
+      wipe(el) {
+        const leaf = el.querySelector('.wipe-leaf');
+        if (!leaf || reduce || !leaf.animate) return;
+        const extra = Math.max(0, introEnd - performance.now());
+        const d = parseFloat(el.style.getPropertyValue('--d')) * 1000 + extra;
+        el.style.setProperty('--d', (d / 1000).toFixed(2) + 's');
+        const w = el.offsetWidth;
+        leaf.style.color = pick(GREENS.slice(1, 4));
+        leaf.animate([
+          { transform: 'translateX(-70px) rotate(-70deg) scale(.8)', opacity: 0 },
+          { transform: `translateX(${w * .3}px) rotate(20deg) scale(1.15)`, opacity: 1, offset: .35 },
+          { transform: `translateX(${w * .75}px) rotate(70deg) scale(1)`, opacity: 1, offset: .7 },
+          { transform: `translateX(${w + 40}px) translateY(-30px) rotate(150deg) scale(.6)`, opacity: 0 }
+        ], { duration: 1100, delay: d, easing: 'cubic-bezier(.55,0,.35,1)', fill: 'both' });
+      },
+      sprout(el) {
+        const d = parseFloat(el.style.getPropertyValue('--d')) * 1000;
+        setTimeout(() => { const r = el.getBoundingClientRect(); leafBurst(r.left + 10, r.bottom - 10, 7, -45); }, d + 150);
+      },
+      bloom() {
+        buildWreath();
+        requestAnimationFrame(() => wreath && wreath.classList.add('in'));
+        setTimeout(() => {
+          wreath.classList.add('settled');
+          // the form changes height (language, alerts): keep the wreath hugging it
+          if ('ResizeObserver' in window) {
+            let last = wreath.offsetHeight, t;
+            new ResizeObserver(() => {
+              if (Math.abs(wreath.offsetHeight - last) < 4) return;
+              last = wreath.offsetHeight; clearTimeout(t); t = setTimeout(buildWreath, 120);
+            }).observe(wreath);
+          }
+        }, 2600);
+      },
+      grass() { buildGrass(); requestAnimationFrame(() => grass && grass.classList.add('in')); },
+      fall(el) {
+        const r = el.getBoundingClientRect();
+        setTimeout(() => leafBurst(r.left + r.width / 2, r.top, 6, -90), 200);
+      }
+    };
+
+    // Scroll-linked branches on the larger sections.
+    const branches = [];
+    function makeBranch(side) {
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'branch ' + side);
+      svg.setAttribute('viewBox', '0 0 220 340'); svg.setAttribute('aria-hidden', 'true');
+      const flip = side === 'right' ? 'translate(220 0) scale(-1 1)' : '';
+      const leaves = [[60, 250, 120], [92, 200, 60], [120, 150, 130], [150, 108, 50], [176, 76, 110], [206, 52, 70]];
+      svg.innerHTML = `<g transform="${flip}"><path d="M0 300C60 270 110 200 150 120S200 60 214 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>` +
+        leaves.map(([x, y, r], i) => `<g transform="translate(${x} ${y}) rotate(${r - 90})"><g class="bl"><use href="${i % 2 ? '#leaf2' : '#leaf'}" x="-13" y="-41" width="26" height="42"/></g></g>`).join('') + '</g>';
+      return svg;
+    }
+    if (!reduce) {
+      document.querySelectorAll('.section').forEach((sec, k) => {
+        const side = k % 2 ? 'left' : 'right';
+        const b = makeBranch(side);
+        sec.appendChild(b);
+        branches.push({ b, sec, side, leaves: [...b.querySelectorAll('.bl')] });
+      });
+      let ticking = false;
+      const ease = t => 1 - Math.pow(1 - t, 3);
+      function onScroll() {
+        ticking = false;
+        const vh = window.innerHeight;
+        branches.forEach(({ b, sec, side, leaves }) => {
+          const r = sec.getBoundingClientRect();
+          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+          const grow = ease(Math.min(1, p * 2.4));
+          const dir = side === 'left' ? 1 : -1;
+          const rot = (1 - grow) * -28 * dir + (p - .5) * 8 * dir;
+          b.style.opacity = (grow * .75).toFixed(3);
+          b.style.transform = `translateX(${((1 - grow) * -90 * dir).toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
+          leaves.forEach((l, i) => {
+            const lg = Math.max(0, Math.min(1, grow * 1.6 - i * .12));
+            l.style.transform = `scale(${lg.toFixed(3)}) rotate(${(Math.sin(p * 6 + i) * 10).toFixed(1)}deg)`;
+          });
+        });
+      }
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+    }
 
     // Corner leaves on feature cards.
     document.querySelectorAll('.feature-card').forEach(card => {
@@ -643,14 +935,20 @@
         if (!e.isIntersecting) return;
         e.target.classList.add('in');
         if (e.target.classList.contains('stat-item')) countUp(e.target.querySelector('.stat-value'));
+        const fx = e.target.dataset.fx;
+        if (fx && fxHandlers[fx]) fxHandlers[fx](e.target);
+        // clipped children can't be observed themselves: their group reveals them
+        e.target.querySelectorAll(':scope > [data-fx="sprout"]').forEach(c => { c.classList.add('in'); fxHandlers.sprout(c); });
         io.unobserve(e.target);
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }) : null;
 
+    let introEnd = 0;
     function startPage() {
+      introEnd = performance.now() + (reduce ? 0 : 900);
       if (hero) hero.classList.add('in-hero');
       document.querySelectorAll('.hero-grow').forEach(el => el.classList.add('in'));
-      document.querySelectorAll('.grow:not(.hero-grow), .vine').forEach(el => {
+      document.querySelectorAll('.grow:not(.hero-grow), .vine, [data-fx]:not([data-fx="sprout"]), .title-vine, .features').forEach(el => {
         io ? io.observe(el) : el.classList.add('in');
       });
     }
@@ -767,7 +1065,7 @@
     // Soft leaf-flutter when switching language.
     window.animateLangSwap = function (apply) {
       if (reduce || !document.body.animate) { apply(); return; }
-      const els = [...document.querySelectorAll('[data-en]')].filter(el => el.offsetParent !== null && !el.closest('.grow:not(.in)'));
+      const els = [...document.querySelectorAll('[data-en]')].filter(el => el.offsetParent !== null && !el.closest('.grow:not(.in), [data-fx]:not(.in)'));
       const out = els.map(el => el.animate(
         [{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(4px)', transform: 'translateY(-5px)' }],
         { duration: 170, easing: 'ease-in', fill: 'forwards' }));
