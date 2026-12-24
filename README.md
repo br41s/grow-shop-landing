@@ -1,8 +1,9 @@
 # grow-shop-landing
 
-Static landing page for grow-shop. `index.html` is served verbatim.
+Static landing page that sells the domain grow-shop.com. `index.html` is served verbatim.
 
-Owned by Biglobster LLC (GitHub organization `BiglobsterLLC`); deployed on Zeabur from `main`.
+The repo lives under `br41s` on GitHub. Coolify deploys it: a merge to `main` goes live at
+https://grow-shop.com automatically.
 
 ## Git hooks
 
